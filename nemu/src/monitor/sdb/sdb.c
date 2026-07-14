@@ -57,6 +57,9 @@ static int cmd_help(char *args);
 
 static int cmd_si(char *args) {
   int n = 1, k;
+  if (args == NULL) {
+    n = 1;
+  }
   if ((k = atoi(args)) != 0) {
     n = k;
   }
