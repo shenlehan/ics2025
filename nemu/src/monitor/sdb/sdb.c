@@ -18,6 +18,7 @@
 #include <readline/readline.h>
 #include <readline/history.h>
 #include "sdb.h"
+#include "memory/vaddr.h"
 
 static int is_batch_mode = false;
 
@@ -65,14 +66,37 @@ static int cmd_si(char *args) {
 }
 
 static int cmd_info(char *args) {
-  /* Info Registers */
   if (args[0] == 'r') {
+    /* Info Registers */
     isa_reg_display();   
   } else {
-
+    /* Info Watchpoints */
 
   }
 
+  return 0;
+}
+
+static int cmd_x(char *args) {
+  char* p = strtok(args, " ");
+  if (p == NULL) {
+
+    return 0;
+  }
+  int n;
+  word_t exp;
+  n = strtol(p, NULL, 0);
+  p = strtok(NULL, " ");
+  if (p == NULL) {
+    return 0;
+  }
+  exp = strtoul(p, NULL, 0);
+
+  int i;
+  for (i = 0; i < n; ++i) {
+    printf(FMT_WORD ": " FMT_WORD "\n",
+        exp + 4 * i, vaddr_read(exp + 4 * i, 4));
+  }
   return 0;
 }
 
@@ -84,10 +108,11 @@ static struct {
   { "help", "Display information about all supported commands", cmd_help },
   { "c", "Continue the execution of the program", cmd_c },
   { "q", "Exit NEMU", cmd_q },
+
+  /* TODO: Add more commands */
   { "si", "Run N commands and pause. By default, N=1.", cmd_si},
   { "info", "Print information of SUBCMD. SUBCMD can be r for register and w for watchpoints.", cmd_info},
-  /* TODO: Add more commands */
-
+  { "x", "Print the memory content around the given address.", cmd_x},
 };
 
 #define NR_CMD ARRLEN(cmd_table)
