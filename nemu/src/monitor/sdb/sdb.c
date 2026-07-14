@@ -84,8 +84,8 @@ static struct {
   { "help", "Display information about all supported commands", cmd_help },
   { "c", "Continue the execution of the program", cmd_c },
   { "q", "Exit NEMU", cmd_q },
-  { "si [N]", "Run N commands and pause. By default, N=1.", cmd_si},
-  { "info SUBCMD", "Print information of SUBCMD. SUBCMD can be r for register and w for watchpoints.", cmd_info},
+  { "si", "Run N commands and pause. By default, N=1.", cmd_si},
+  { "info", "Print information of SUBCMD. SUBCMD can be r for register and w for watchpoints.", cmd_info},
   /* TODO: Add more commands */
 
 };
