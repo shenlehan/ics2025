@@ -54,6 +54,28 @@ static int cmd_q(char *args) {
 
 static int cmd_help(char *args);
 
+static int cmd_si(char *args) {
+  int n = 1, k;
+  if ((k = atoi(args)) != 0) {
+    n = k;
+  }
+
+  cpu_exec(n);
+  return 0;
+}
+
+static int cmd_info(char *args) {
+  /* Info Registers */
+  if (args[0] == 'r') {
+    isa_reg_display();   
+  } else {
+
+
+  }
+
+  return 0;
+}
+
 static struct {
   const char *name;
   const char *description;
@@ -62,7 +84,8 @@ static struct {
   { "help", "Display information about all supported commands", cmd_help },
   { "c", "Continue the execution of the program", cmd_c },
   { "q", "Exit NEMU", cmd_q },
-
+  { "si [N]", "Run N commands and pause. By default, N=1.", cmd_si},
+  { "info SUBCMD", "Print information of SUBCMD. SUBCMD can be r for register and w for watchpoints.", cmd_info},
   /* TODO: Add more commands */
 
 };
