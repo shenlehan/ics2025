@@ -82,7 +82,6 @@ static int cmd_info(char *args) {
 static int cmd_x(char *args) {
   char* p = strtok(args, " ");
   if (p == NULL) {
-
     return 0;
   }
   int n;
@@ -102,6 +101,24 @@ static int cmd_x(char *args) {
   return 0;
 }
 
+static int cmd_p(char *s) {
+  if (s == NULL) {
+    printf("Usage: p EXPR\n");
+    return 0;
+  }
+
+  bool success = false;
+  word_t val = expr(s, &success);
+
+  if (!success) {
+    printf("Invalid expression.\n");
+    return 0;
+  }
+
+  printf(FMT_WORD "\n", val);
+  return 0;
+}
+
 static struct {
   const char *name;
   const char *description;
@@ -115,6 +132,7 @@ static struct {
   { "si", "Run N commands and pause. By default, N=1.", cmd_si},
   { "info", "Print information of SUBCMD. SUBCMD can be r for register and w for watchpoints.", cmd_info},
   { "x", "Print the memory content around the given address.", cmd_x},
+  { "p", "Evaluate the expression.", cmd_p},
 };
 
 #define NR_CMD ARRLEN(cmd_table)
